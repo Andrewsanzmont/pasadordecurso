@@ -1,0 +1,5 @@
+{
+  "name": "Mi Promedio",
+  "description": "Aplicación web para estudiantes en Chile para registrar notas, calcular promedios ponderados, simular calificaciones y revisar su situación académica según el Decreto 67.",
+  "requestFramePermissions": []
+}
