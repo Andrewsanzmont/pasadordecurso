@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agregar nota — Mi Promedio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3525CD',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#312E81',
+        'secondary': '#4F46E5',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E0E7FF',
+        'on-secondary-container': '#3730A3',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-container-low': '#F8FAFC',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline-variant px-4 py-3 md:px-8">
+      <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+        <a href="#" class="inline-flex items-center gap-1.5 text-on-surface hover:text-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Volver</span>
+        </a>
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Agregar nota</span>
+        <span class="w-16" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 py-6 md:py-10">
+      <div class="max-w-xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Nueva calificación</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Ingresa los datos de tu evaluación en escala chilena de 1,0 a 7,0.
+          </p>
+        </div>
+
+        <section class="bg-surface border border-outline-variant rounded-md p-6">
+          <form class="flex flex-col gap-4" onsubmit="event.preventDefault()">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Asignatura</span>
+                <select class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option selected>Matemática</option>
+                  <option>Lengua y Literatura</option>
+                  <option>Física</option>
+                  <option>Química</option>
+                  <option>Inglés</option>
+                  <option>Historia y Geografía</option>
+                  <option>Educación Ciudadana</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Período académico</span>
+                <select class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option>1° Semestre</option>
+                  <option selected>2° Semestre</option>
+                </select>
+              </label>
+            </div>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nombre de la evaluación</span>
+              <input type="text" value="Prueba Sumativa Logaritmos" placeholder="Ej. Prueba Unidad 3" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Calificación (1,0 a 7,0)</span>
+                <input type="text" inputmode="decimal" value="6,2" placeholder="Ej. 5,8" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Aprobación desde 4,0</span>
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ponderación (%)</span>
+                <input type="number" min="1" max="100" value="25" placeholder="Ej. 25" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Peso en el promedio</span>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Fecha</span>
+              <input type="date" value="2026-11-24" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-3 border-t border-outline-variant">
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-4 py-2.5 rounded bg-surface text-primary border border-outline-variant hover:bg-primary-container transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancelar</span>
+              </button>
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Guardar</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
